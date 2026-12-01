@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d1d">
+  <title>STORYVERSE — Enter Your Story</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="STORYVERSE Home"><span class="brand-mark">✦</span><span>STORY<span>VERSE</span></span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a class="active" href="#home">Home</a><a href="#genres">Discover</a><a href="#story-world">Worlds</a><a href="#gameplay">Gameplay</a><a href="#about">About</a><a href="#character">Character</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="settingsOpen" aria-label="Buka pengaturan">⚙</button>
+      <button class="profile-btn" id="profileOpen"><span class="avatar-mini">✧</span><span id="profileLabel">Guest</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR CHOICES. YOUR UNIVERSE.</div>
+        <h1>Every choice<br>creates a <em>story.</em></h1>
+        <p>Masuki dunia yang berbeda, temui karakter baru, dan tentukan sendiri bagaimana kisahmu berakhir.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#genres">Explore Worlds <span>↗</span></a>
+          <a class="text-btn" href="#about">Discover STORYVERSE</a>
+        </div>
+        <div class="hero-stats"><div><strong>18</strong><span>Story genres</span></div><i></i><div><strong>∞</strong><span>Possible paths</span></div><i></i><div><strong>YOU</strong><span>Write the story</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi dekoratif dunia fantasi">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-moon"></div><div class="hero-crystal">✦</div>
+        <div class="hero-card card-back"><span>WORLD 018</span><b>未知の世界</b></div>
+        <div class="hero-card card-front"><span>STORYVERSE / 001</span><b>Beyond<br>the pages.</b><small>Choose your destiny</small></div>
+        <div class="floating-star star-a">✧</div><div class="floating-star star-b">✦</div><div class="floating-star star-c">✧</div>
+      </div>
+    </section>
+
+    <section class="section genre-section" id="genres">
+      <div class="section-heading">
+        <div><div class="eyebrow">FIND YOUR UNIVERSE</div><h2>Choose your <em>world.</em></h2><p>Setiap genre memiliki dunia dan cerita yang berbeda.</p></div>
+        <div class="genre-count"><strong id="genreCount">18</strong><span>worlds available</span></div>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter genre">
+        <button class="filter active" data-filter="all">All Worlds <span>18</span></button>
+        <button class="filter" data-filter="manhwa">Manhwa <span>6</span></button>
+        <button class="filter" data-filter="manhua">Manhua <span>6</span></button>
+        <button class="filter" data-filter="manga">Manga <span>6</span></button>
+      </div>
+      <div class="genre-grid" id="genreGrid"></div>
+    </section>
+
+
+
+
+    <section class="world-section" id="story-world">
+      <div class="section-heading">
+        <div><div class="eyebrow">STORY & WORLD SYSTEM · STAGE 5</div><h2>Explore the <em>story world.</em></h2><p>Setiap genre memiliki semesta, tokoh, lokasi, dan jalur cerita sendiri.</p></div>
+        <div class="world-count"><strong>18</strong><span>independent worlds</span></div>
+      </div>
+      <div class="world-empty" id="worldEmpty">
+        <div class="world-empty-icon">✧</div><h3>Choose a world first</h3><p>Pilih salah satu genre di bagian Discover untuk melihat detail dunianya.</p>
+        <a class="secondary-btn" href="#genres">Browse 18 worlds</a>
+      </div>
+      <div class="world-detail" id="worldDetail" hidden>
+        <div class="world-banner" id="worldBanner">
+          <div><span class="eyebrow" id="worldGroup">WORLD 001</span><h3 id="worldTitle">World title</h3><p id="worldSetting">Setting</p></div>
+          <span class="world-seal" id="worldSeal">✦</span>
+        </div>
+        <div class="world-overview"><div><span class="eyebrow">STORY PREMISE</span><p id="worldPremise"></p></div><div class="world-lead"><span class="eyebrow">YOUR PROTAGONIST</span><strong id="worldProtagonist"></strong></div></div>
+        <div class="world-columns">
+          <div class="world-panel"><div class="panel-heading"><span class="eyebrow">01 · CHAPTERS</span><h4>Story chapters</h4></div><div id="worldChapters" class="chapter-list"></div></div>
+          <div class="world-panel"><div class="panel-heading"><span class="eyebrow">02 · CAST</span><h4>Characters</h4></div><div id="worldNPCs" class="world-list"></div></div>
+          <div class="world-panel"><div class="panel-heading"><span class="eyebrow">03 · LOCATIONS</span><h4>Places to discover</h4></div><div id="worldLocations" class="world-list"></div></div>
+        </div>
+        <div class="ending-panel"><div><span class="eyebrow">04 · POSSIBLE ROUTES</span><h4>Ending directions</h4></div><div id="worldEndings" class="ending-list"></div></div>
+        <div class="world-actions"><button class="primary-btn" id="worldStart">Open story demo <span>→</span></button><span id="worldStatus">World selected · Story outline</span></div>
+      </div>
+      <p class="world-note">Catatan: ini adalah blueprint awal 18 dunia (premis, tokoh, lokasi, outline bab, dan arah ending). Naskah lengkap, ilustrasi khusus, dan pilihan bercabang per bab akan dikembangkan pada tahap berikutnya.</p>
+    </section>
+
+    <section class="vn-section" id="visual-novel">
+      <div class="section-heading vn-heading">
+        <div><div class="eyebrow">STORYVERSE INTERACTIVE DEMO</div><h2>Enter the <em>story.</em></h2><p>Contoh engine visual novel yang bisa kamu coba langsung.</p></div>
+        <div class="vn-status"><span class="live-dot"></span> DEMO SCENE</div>
+      </div>
+      <div class="vn-game" id="vnGame">
+        <div class="vn-scene scene-library" id="vnScene">
+          <div class="scene-sky"></div><div class="scene-window"></div><div class="scene-lamp"></div><div class="scene-shelf shelf-one"></div><div class="scene-shelf shelf-two"></div>
+          <div class="scene-caption" id="sceneCaption">THE OLD ACADEMY · EVENING</div>
+          <div class="vn-character" id="vnCharacter">
+            <div class="character-halo"></div><div class="character-hair"></div><div class="character-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="mouth"></span></div><div class="character-body"></div>
+            <div class="character-name-tag" id="spriteName">MIRA</div>
+          </div>
+          <div class="scene-vignette"></div>
+        </div>
+        <div class="vn-interface">
+          <div class="vn-speaker"><span class="speaker-mark">✦</span><strong id="speakerName">Mira</strong><span class="speaker-role" id="speakerRole">Mysterious student</span></div>
+          <div class="vn-dialogue" id="dialogueText" aria-live="polite">Kau akhirnya datang. Ada sesuatu yang harus kutunjukkan sebelum malam tiba.</div>
+          <div class="vn-controls"><span class="vn-progress" id="vnProgress">SCENE 01 · 01</span><div><button class="vn-small-btn" id="vnRestart">↺ Restart</button><button class="vn-next-btn" id="vnNext">Continue <span>→</span></button></div></div>
+        </div>
+        <div class="vn-choices" id="vnChoices" hidden></div>
+      </div>
+      <p class="vn-disclaimer">Demo engine menggunakan ilustrasi karakter dan latar berbasis CSS sementara. Ilustrasi final khusus setiap genre akan ditambahkan pada tahap pengisian aset.</p>
+    </section>
+
+    <section class="character-section" id="character">
+      <div class="character-intro">
+        <div class="eyebrow">CREATE YOUR PROTAGONIST</div>
+        <h2>Your journey.<br><em>Your character.</em></h2>
+        <p>Buat tokoh utama yang akan menjalani perjalanan di dunia pilihanmu. Profil ini tersimpan di browser perangkatmu.</p>
+        <div class="character-preview" id="characterPreview">
+          <div class="preview-glow"></div><div class="preview-avatar" id="previewAvatar">✦</div>
+          <div class="preview-info"><span>YOUR PROTAGONIST</span><strong id="previewName">Unnamed Hero</strong><small id="previewMeta">Choose a world to begin</small></div>
+        </div>
+      </div>
+      <form class="character-form" id="characterForm">
+        <div class="form-heading"><span class="eyebrow">CHARACTER PROFILE · 01</span><h3>Build your character</h3><p>Semua pilihan bisa diubah lagi nanti.</p></div>
+        <label class="field-label" for="characterName">Character name</label>
+        <input class="text-input" id="characterName" name="name" maxlength="24" placeholder="Masukkan nama karakter" required>
+        <div class="form-two">
+          <div><label class="field-label" for="characterGender">Gender</label><select class="text-input" id="characterGender"><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option><option value="Non-biner">Non-biner</option><option value="Tidak ditentukan">Tidak ditentukan</option></select></div>
+          <div><label class="field-label" for="characterLook">Appearance</label><select class="text-input" id="characterLook"><option value="Rambut hitam">Rambut hitam</option><option value="Rambut perak">Rambut perak</option><option value="Rambut cokelat">Rambut cokelat</option><option value="Rambut biru">Rambut biru</option><option value="Rambut merah">Rambut merah</option></select></div>
+        </div>
+        <label class="field-label">Personality</label>
+        <div class="choice-chips" id="personalityChoices">
+          <label><input type="radio" name="personality" value="Berani" checked><span>⚔ Berani</span></label>
+          <label><input type="radio" name="personality" value="Tenang"><span>☾ Tenang</span></label>
+          <label><input type="radio" name="personality" value="Cerdas"><span>✧ Cerdas</span></label>
+          <label><input type="radio" name="personality" value="Ramah"><span>❀ Ramah</span></label>
+          <label><input type="radio" name="personality" value="Misterius"><span>♢ Misterius</span></label>
+        </div>
+        <label class="field-label" for="characterBackground">Background</label>
+        <select class="text-input" id="characterBackground">
+          <option value="Orang biasa">Orang biasa</option><option value="Keturunan bangsawan">Keturunan bangsawan</option><option value="Mantan murid">Mantan murid</option><option value="Pengembara">Pengembara</option><option value="Masa lalu misterius">Masa lalu misterius</option>
+        </select>
+        <div class="form-actions"><button class="primary-btn" type="submit">Save character <span>→</span></button><button class="secondary-btn" type="button" id="clearCharacter">Reset</button></div>
+        <p class="form-hint" id="formHint">Pilih genre terlebih dahulu di bagian Discover, lalu simpan karaktermu.</p>
+      </form>
+    </section>
+
+
+    <section class="game-section" id="gameplay">
+      <div class="section-heading"><div><div class="eyebrow">STAGE 06 · GAMEPLAY SYSTEMS</div><h2>Your progress.<br><em>Your decisions.</em></h2><p>Kelola perkembangan karakter dan lihat bagaimana keputusanmu memengaruhi perjalanan.</p></div><div class="world-count"><strong id="gameLevel">Lv. 1</strong><span>Character level</span></div></div>
+      <div class="game-grid">
+        <article class="game-panel stats-panel"><div class="game-panel-head"><div><span class="eyebrow">CHARACTER STATUS</span><h3 id="gameCharacterName">Unnamed Hero</h3></div><span class="level-pill" id="gameLevelPill">LEVEL 1</span></div>
+          <div class="xp-row"><span>EXPERIENCE</span><strong id="xpText">0 / 100 EXP</strong></div><div class="xp-track"><span id="xpBar"></span></div>
+          <div id="statList" class="stat-list"></div><div class="upgrade-footer"><span><b id="upgradePoints">0</b> Upgrade Points</span><button class="secondary-btn" id="resetGame" type="button">Reset progress</button></div>
+        </article>
+        <article class="game-panel action-panel"><span class="eyebrow">ACTION CHECK · RNG</span><h3>Test your abilities</h3><p>Pilih atribut untuk melakukan pemeriksaan aksi. Nilai atribut memengaruhi peluang keberhasilan.</p>
+          <label class="field-label" for="actionStat">Action attribute</label><select class="text-input" id="actionStat"><option value="strength">Strength</option><option value="intelligence">Intelligence</option><option value="agility">Agility</option><option value="charisma">Charisma</option><option value="luck">Luck</option></select>
+          <label class="field-label" for="actionDifficulty">Difficulty</label><select class="text-input" id="actionDifficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+          <button class="primary-btn full" id="rollAction" type="button">Roll action <span>✧</span></button><div class="roll-result" id="rollResult" aria-live="polite"><strong>READY</strong><span>Pilih atribut lalu lakukan action check.</span></div>
+        </article>
+        <article class="game-panel"><span class="eyebrow">INVENTORY</span><h3>Belongings</h3><div class="currency-line">◈ <strong id="gameGold">50</strong> Gold</div><div id="inventoryList" class="inventory-list"></div><div class="inline-actions"><input class="text-input" id="itemName" maxlength="30" placeholder="Nama item"><button class="secondary-btn" id="addItem" type="button">Add item</button></div></article>
+        <article class="game-panel"><span class="eyebrow">SOCIAL LINKS</span><h3>Relationships</h3><div id="relationshipList" class="relationship-list"></div><div class="inline-actions"><input class="text-input" id="npcName" maxlength="24" placeholder="Nama NPC"><select class="text-input" id="npcRelation"><option>Friend</option><option>Best Friend</option><option>Rival</option><option>Travel Companion</option><option>Enemy</option></select><button class="secondary-btn" id="addNpc" type="button">Add</button></div></article>
+        <article class="game-panel"><span class="eyebrow">WORLD STANDING</span><h3>Reputation</h3><div class="reputation-value" id="reputationValue">0</div><p id="reputationLabel">Unknown · Your story is just beginning.</p><div class="inline-actions"><button class="secondary-btn" id="repPlus" type="button">+ Reputation</button><button class="secondary-btn" id="repMinus" type="button">− Reputation</button></div></article>
+        <article class="game-panel"><span class="eyebrow">MILESTONES</span><h3>Achievements</h3><div id="achievementList" class="achievement-list"></div></article>
+      </div>
+      <p class="world-note">Progress disimpan secara lokal di browser/perangkat ini. Fitur ini belum menggunakan akun atau sinkronisasi cloud.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-symbol">✧</div>
+      <div><div class="eyebrow">A UNIVERSE OF STORIES</div><h2>Not just a story.<br><em>Your story.</em></h2><p>STORYVERSE dirancang sebagai platform visual novel interaktif. Pilihanmu akan membentuk perjalanan, hubungan, dan akhir cerita.</p></div>
+      <div class="about-points"><div><span>01</span><b>Choose a genre</b><small>Pilih satu dunia untuk memulai.</small></div><div><span>02</span><b>Create your character</b><small>Bangun tokoh versimu sendiri.</small></div><div><span>03</span><b>Shape the outcome</b><small>Keputusanmu menentukan arah cerita.</small></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">✦</span><span>STORY<span>VERSE</span></span></a><span>© 2026 STORYVERSE · Your story begins here.</span><a href="#home">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="genreModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Tutup">×</button>
+      <div class="modal-art" id="modalArt"><span id="modalIcon">✦</span></div>
+      <div class="modal-content"><div class="eyebrow" id="modalGroup">WORLD</div><h2 id="modalTitle">Genre title</h2><p id="modalDescription"></p><div class="modal-note">Lihat premis, tokoh, lokasi, bab, dan arah ending dari dunia ini.</div><button class="primary-btn full" id="selectGenre">Select this world <span>→</span></button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <section class="modal simple-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close aria-label="Tutup">×</button><div class="eyebrow">PREFERENCES</div><h2 id="settingsTitle">Settings</h2>
+      <label class="setting-row"><span><b>Reduce motion</b><small>Kurangi animasi dekoratif.</small></span><input type="checkbox" id="reduceMotion"></label>
+      <label class="setting-row"><span><b>Interface sound</b><small>Efek suara antarmuka (belum aktif).</small></span><input type="checkbox" disabled></label>
+      <button class="secondary-btn full" data-close>Done</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/worlds.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gameplay.js"></script>
+</body>
+</html>
